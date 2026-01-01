@@ -1,0 +1,5 @@
+name,type,apiRequest
+中村　壽子,bathing,"{""end"": ""2025-11-12"", ""data"": ""[{\""datetime\"":\""2025/09/01 19:17\"",\""bathingMethod\"":\""一般浴\""},{\""datetime\"":\""2025/09/05 15:49\"",\""bathingMethod\"":\""一般浴\""},{\""datetime\"":\""2025/09/15 16:22\"",\""bathingMethod\"":\""一般浴\""}]"", ""type"": ""bathing"", ""start"": ""2025-08-01""}"
+門倉　和子,bathing,"{""end"": ""2025-11-12"", ""data"": ""[{\""datetime\"":\""2025/09/09 09:15\"",\""bathingMethod\"":\""機械浴\""},{\""datetime\"":\""2025/09/12 09:40\"",\""bathingMethod\"":\""シャワー浴\""},{\""datetime\"":\""2025/09/16 09:21\"",\""bathingMethod\"":\""機械浴\""}]"", ""type"": ""bathing"", ""start"": ""2025-08-01""}"
+濵口　佐智惠,eye_drops,"{""end"": ""2025-11-12"", ""data"": ""[{\""datetime\"":\""2025/11/04 20:36\"",\""timing\"":\""眠前\""}]"", ""type"": ""eye_drops"", ""start"": ""2025-08-01""}"
+

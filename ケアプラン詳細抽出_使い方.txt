@@ -1,0 +1,111 @@
+================================================================================
+ケアプラン詳細抽出ツール 使い方
+================================================================================
+
+■ はじめに
+
+このツールは、careplan_results.csvから
+new_care_planとlong_term_goalsを抽出して、
+詳細な列形式のCSVを作成します。
+
+■ 必要なもの
+
+1. Python 3.7以上
+2. careplan_results.csv（同じフォルダに配置）
+
+■ 使い方
+
+【方法1】バッチファイルを使う（推奨）
+
+1. careplan_results.csvを同じフォルダに配置
+2. extract-careplan-details.bat をダブルクリック
+3. 完了まで待つ
+4. careplan_details.csv が作成される
+
+【方法2】コマンドラインから実行
+
+PowerShellまたはコマンドプロンプトで以下を実行：
+> python extract_careplan_details.py
+
+■ 出力結果
+
+実行後、以下のファイルが作成されます：
+- careplan_details.csv: ケアプラン詳細データ（68列）
+  
+  【CSV形式】
+  名前,policy,summary,summary_reason,
+  goals1,goals1_reason,goals1_goal_sentence,goals1_duration,
+  goals1-1,goals1-1_duration,goals1-1_service,goals1-1_person,
+  goals1-1_frequency,goals1-1_service_duration,
+  goals1-2,goals1-2_duration,goals1-2_service,goals1-2_person,
+  goals1-2_frequency,goals1-2_service_duration,
+  goals2,goals2_reason,...
+
+■ 列の説明
+
+【基本情報】（4列）
+- 名前: 利用者名
+- policy: ケアプランの基本方針
+- summary: 長期目標のサマリー
+- summary_reason: サマリーの理由
+
+【目標情報】（各目標につき4列）
+- goals{N}: 目標の内容
+- goals{N}_reason: 目標の理由
+- goals{N}_goal_sentence: 目標文
+- goals{N}_duration: 期間
+
+【アクション情報】（各アクションにつき6列）
+- goals{N}-{M}: アクションの内容
+- goals{N}-{M}_duration: 期間
+- goals{N}-{M}_service: サービス内容
+- goals{N}-{M}_person: 担当者
+- goals{N}-{M}_frequency: 頻度
+- goals{N}-{M}_service_duration: サービス期間
+
+※ {N}は目標番号（1-4）、{M}はアクション番号（1-2）
+
+■ 合計列数
+
+4（基本情報）
++ 4×4（目標4つ）= 16
++ 6×2×4（アクション2つ×目標4つ）= 48
+------------------------
+合計 68列
+
+■ トラブルシューティング
+
+Q: 「careplan_results.csvが見つかりません」と表示される
+A: careplan_results.csvを同じフォルダに配置してください
+
+Q: 「JSON解析エラー」と表示される
+A: エラー行はスキップされます。該当する名前のケアプラン作成が
+   正常に完了していたか確認してください
+
+Q: 一部の列が空になっている
+A: 目標やアクションの数が少ない場合は正常です
+   （例：目標が3つしかない場合、goals4の列は空）
+
+Q: Pythonが見つからない
+A: Python 3.7以上をインストールし、PATHを通してください
+
+■ 活用例
+
+【Excel での分析】
+1. careplan_details.csvをExcelで開く
+2. フィルター機能で特定条件を抽出
+3. ピボットテーブルで集計
+
+【抽出例】
+- 特定のサービス内容を持つケアプラン
+- 特定の期間設定のあるケアプラン
+- 特定の担当者が関わるケアプラン
+
+【集計例】
+- サービス種別ごとの件数
+- 担当者ごとの担当件数
+- 期間別の分布
+
+================================================================================
+
+

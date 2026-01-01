@@ -1,0 +1,92 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CSV to Webhook 送信ツール - 簡単な使い方
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【最も簡単な方法】
+
+1. 「send_data_interactive.bat」をダブルクリック
+
+2. CSVファイルのパスを入力
+   例: バイタル.csv
+
+3. データタイプを入力（文字列で自由に入力）
+   例: vital, meal, water, bathing など
+
+4. 利用者名でフィルタするか選択（省略可能）
+   例: 津田　康（空Enterで全件送信）
+
+5. Enterキーを押して完了！
+
+
+【データタイプについて】
+
+よく使われるタイプ名：
+  • vital   - バイタルデータ
+  • meal    - 食事データ
+  • water   - 水分データ
+  • bathing - 入浴データ
+
+※ 上記以外にも任意のタイプ名を自由に入力できます
+
+
+【実行例1: 全件送信】
+
+CSVファイルのパス: バイタル.csv
+
+データタイプを入力してください:
+  例: vital, meal, water, bathing など
+  よく使われるタイプ:
+    - vital   : バイタルデータ
+    - meal    : 食事データ
+    - water   : 水分データ
+    - bathing : 入浴データ
+
+データタイプ: meal  ← ここに直接入力
+
+利用者名でフィルタしますか？（空Enter=全件送信）:   ← 空Enterで全件
+  → 全件送信します
+
+カスタムURLとAPIキーを使用しますか？ (y/N): n
+
+✓ 送信完了！
+
+
+【実行例2: 特定の利用者のみ送信】
+
+CSVファイルのパス: バイタル.csv
+
+データタイプ: vital
+
+利用者名でフィルタしますか？（空Enter=全件送信）: 津田　康  ← 名前入力
+  → 利用者名「津田　康」のデータのみ送信します
+
+カスタムURLとAPIキーを使用しますか？ (y/N): n
+
+CSVファイルを読み込んでいます: バイタル.csv
+利用者名「津田　康」でフィルタリングします
+✓ CSVファイルを読み込みました: 100件のレコード（全1446件中、利用者名「津田　康」でフィルタ）
+
+✓ 送信完了！
+
+
+【URL・APIキー情報】
+
+デフォルト設定（send-meal-data.ps1と同じ）:
+  URL: https://dev.charmcc-nttdxpn.com/webhook-test/1dc417fd-c674-4244-9a9b-4a26f4d466e2
+  APIキー: api-key-oijasdfioa!721334ASDFA
+
+
+【コマンドライン（上級者向け）】
+
+# 全件送信
+python send_csv_to_webhook.py --file バイタル.csv --type vital
+python send_csv_to_webhook.py --file 食事.csv --type meal
+python send_csv_to_webhook.py --file 水分.csv --type water
+
+# 特定の利用者のみ送信
+python send_csv_to_webhook.py --file バイタル.csv --type vital --filter-name "津田　康"
+python send_csv_to_webhook.py -f 食事.csv -t meal -n "津田　康"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
